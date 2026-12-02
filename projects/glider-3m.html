@@ -48,8 +48,8 @@
 
     <div class="wrap doc">
     <figure class="cover">
-      <div class="sheet placeholder"><span class="todo">TODO: photo or CAD render</span></div>
-      <figcaption><b>Fig. 1</b> · <span class="todo">TODO: caption</span></figcaption>
+      <img src="../images/glider-3m/glider-3m-xflr5-model.webp" width="725" height="430" alt="3D model of the glider in XFLR5: a long tapered wing, a slim fuselage pod, a thin tail boom, and a fin with the elevator on top.">
+      <figcaption><b>Fig. 1</b> · My XFLR5 model of the glider: wing, fuselage pod, tail boom, elevator and fin.</figcaption>
     </figure>
 
     <section class="doc-section">
@@ -102,11 +102,14 @@
       <div class="doc-body">
         <table class="title-block">
           <tbody>
-          <tr><th scope="row">Wingspan</th><td>3 m <span class="todo">TODO: target or actual?</span></td></tr>
-          <tr><th scope="row">Airfoils</th><td><span class="todo">TODO: names</span></td></tr>
-          <tr><th scope="row">Mass</th><td><span class="todo">TODO</span></td></tr>
-          <tr><th scope="row">Wing area</th><td><span class="todo">TODO</span></td></tr>
-          <tr><th scope="row">Wing loading</th><td><span class="todo">TODO</span></td></tr>
+          <tr><th scope="row">Wingspan</th><td>3.00 m (design) <span class="todo">TODO: target or actual?</span></td></tr>
+          <tr><th scope="row">Wing area</th><td>0.49 m² (design)</td></tr>
+          <tr><th scope="row">Aspect ratio</th><td>18.2 (design)</td></tr>
+          <tr><th scope="row">Chord</th><td>0.220 m at the root, 0.171 m mean aerodynamic chord, taper ratio 0.5</td></tr>
+          <tr><th scope="row">Airfoils compared</th><td>AG40d, HQ 2.5/9, MH32, SD7032 <span class="todo">TODO: which airfoil the wing uses where</span></td></tr>
+          <tr><th scope="row">Mass</th><td>2.0 kg used in the analysis <span class="todo">TODO: target or actual?</span></td></tr>
+          <tr><th scope="row">Wing loading</th><td>About 4.1 kg/m² at the 2.0 kg analysis mass</td></tr>
+          <tr><th scope="row">Tail</th><td>Elevator 0.05 m², 0.86 m behind the wing (tail volume 0.47); fin 0.03 m²</td></tr>
           <tr><th scope="row">Controls</th><td><span class="todo">TODO</span></td></tr>
           </tbody>
         </table>
@@ -116,14 +119,50 @@
     <section class="doc-section">
       <h2>Tests so far</h2>
       <div class="doc-body">
-        <p><span class="todo">TODO</span></p>
+        <p>So far all my testing has been in simulation, using XFLR5: first the airfoils on their own, then the wing, then the whole aircraft.</p>
+
+        <h3>1. Airfoil comparison</h3>
+        <p>I compared four airfoils (AG40d, HQ 2.5/9, MH32 and SD7032) at a Reynolds number of 80,000 with NCrit 9 (Fig. 2). SD7032 reached the highest maximum lift coefficient, about 1.4, against about 1.1 for the other three. SD7032 is 9.96% thick at 26.65% of the chord, with 3.66% camber at 40.26%. I then ran it at Reynolds numbers from 30,000 to 3,000,000 to see how it behaves across the speed range.</p>
+
+        <h3>2. Aircraft model</h3>
+        <p>I built the whole aircraft in XFLR5's plane editor (Fig. 1). The 3.00 m wing has 0.49 m² of area, an aspect ratio of 18.2 and a taper ratio of 0.5. It is set at 2° to the fuselage, with 2.5° of washout (negative twist) at the tips. The elevator (0.05 m²) sits 0.86 m behind the wing, giving a tail volume of 0.47, and the fin is 0.03 m². The model has 2,861 panels.</p>
+
+        <h3>3. Wing analysis (lifting-line)</h3>
+        <p>I ran a lifting-line analysis of the wing at a fixed 11 m/s, from −2° to 10° angle of attack in 0.5° steps, with a 2.0 kg mass (Fig. 4). The best lift-to-drag ratio was about 32, near 4.5°. At 4.5° the wing gave CL 0.698, CD 0.022 and CL/CD 31.9, with a span efficiency of 0.968; Fig. 3 shows its lift distribution across the span. The minimum sink rate was about 0.3 m/s, around 6°.</p>
+
+        <h3>4. Whole-aircraft analysis (vortex lattice)</h3>
+        <p>I then analysed the full aircraft, wing and tail together, with the VLM2 method at 11 m/s and 2.0 kg, with the centre of gravity 0.1 m behind the wing root's leading edge (Fig. 5). The pitching-moment coefficient falls steadily as the angle of attack rises, so the aircraft is statically stable in pitch with this balance point. The best lift-to-drag ratio was about 26, near 3°, and the minimum sink rate was about 0.35 m/s.</p>
+
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 1.010">
+            <a href="../images/glider-3m/glider-3m-airfoil-comparison.webp"><img src="../images/glider-3m/glider-3m-airfoil-comparison.webp" width="828" height="820" loading="lazy" alt="XFLR5 airfoil polars for AG40d, HQ 2.5/9, MH32 and SD7032 at Reynolds number 80,000: lift against drag, lift against angle of attack, and transition position."></a>
+            <figcaption><b>Fig. 2</b> · Four airfoils compared at Re 80,000. SD7032 (green) reaches the highest lift.</figcaption>
+          </figure>
+          <figure style="--r: 1.208">
+            <a href="../images/glider-3m/glider-3m-lift-distribution.webp"><img src="../images/glider-3m/glider-3m-lift-distribution.webp" width="1039" height="860" loading="lazy" alt="XFLR5 spanwise lift distribution of the wing at 4.5 degrees, with the wing's geometry and results listed underneath."></a>
+            <figcaption><b>Fig. 3</b> · Lift across the span at 4.5° and 11 m/s, with the wing's geometry and results.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-row">
+          <figure style="--r: 0.950">
+            <a href="../images/glider-3m/glider-3m-llt-polars.webp"><img src="../images/glider-3m/glider-3m-llt-polars.webp" width="779" height="820" loading="lazy" alt="XFLR5 lifting-line polars of the wing: lift against drag, sink rate, pitching moment and lift-to-drag ratio against angle of attack."></a>
+            <figcaption><b>Fig. 4</b> · Wing on its own (lifting-line): best CL/CD about 32 near 4.5°.</figcaption>
+          </figure>
+          <figure style="--r: 0.820">
+            <a href="../images/glider-3m/glider-3m-vlm-polars.webp"><img src="../images/glider-3m/glider-3m-vlm-polars.webp" width="707" height="862" loading="lazy" alt="XFLR5 vortex-lattice polars of the whole aircraft: lift against drag, sink rate, pitching moment and lift-to-drag ratio against angle of attack."></a>
+            <figcaption><b>Fig. 5</b> · Whole aircraft (VLM2): pitching moment falls as angle of attack rises, so it is stable in pitch.</figcaption>
+          </figure>
+        </div>
+        </div>
       </div>
     </section>
 
     <section class="doc-section">
       <h2>Problems and how I solved them</h2>
       <div class="doc-body">
-        <p><span class="todo">TODO</span></p>
+        <p>My first lifting-line run took its mass from the plane's own inertia settings, which had no mass set (0 kg), so the sink-rate results were not usable. I set a 2.0 kg analysis mass and ran it again.</p>
+        <p><span class="todo">TODO: problems from the build</span></p>
       </div>
     </section>
 
