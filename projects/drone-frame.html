@@ -71,7 +71,6 @@
           <tr><th scope="row">Manufacturing</th><td>Additive (3D printing), every build direction allowed</td></tr>
           <tr><th scope="row">Overhang angle</th><td>45°</td></tr>
           <tr><th scope="row">Minimum thickness</th><td>2.00 mm</td></tr>
-          <tr><th scope="row">Safety factor targets</th><td>1, 1.5 and 2.1, in separate runs</td></tr>
           </tbody>
         </table>
         <div class="gallery">
@@ -86,40 +85,9 @@
     </section>
 
     <section class="doc-section">
-      <h2>Outcomes</h2>
-      <div class="doc-body">
-        <p>Fusion generated a set of outcomes, each solved for a different build direction (Fig. 3). In the run shown in Fig. 3 the mass ranged from 0.118 to 0.289 kg and the maximum von Mises stress from 3.5 to 20.1 MPa. Outcome 6 never converged: in both runs the solver could not meet all its limits, so it stopped at "completed".</p>
-        <div class="table-scroll">
-        <table class="title-block data-table">
-          <caption>Outcomes I compared, from Fusion's results (final iteration of each).</caption>
-          <thead>
-            <tr><th scope="col">Outcome</th><th scope="col">Build direction</th><th scope="col">Safety factor target</th><th scope="col">Mass</th><th scope="col">Max stress</th><th scope="col">Min safety factor</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="name">Outcome 2</td><td>X+</td><td>1</td><td>0.435 kg</td><td>1.325 MPa</td><td>15.09</td></tr>
-            <tr><td class="name">Outcome 7 (chosen)</td><td>Z−</td><td>1</td><td>0.179 kg</td><td>4.505 MPa</td><td>4.44</td></tr>
-            <tr><td class="name">Outcome 6 (did not converge)</td><td>Y−</td><td>1</td><td>0.120 kg</td><td>5.661 MPa</td><td>3.53</td></tr>
-            <tr><td class="name">Outcome 5</td><td>X−</td><td>1.5</td><td>0.142 kg</td><td>5.934 MPa</td><td>3.37</td></tr>
-            <tr><td class="name">Outcome 7</td><td>Z−</td><td>2.1</td><td>0.154 kg</td><td>4.167 MPa</td><td>4.80</td></tr>
-            <tr><td class="name">Outcome 6 (did not converge)</td><td>Y−</td><td>2.1</td><td>0.118 kg</td><td>5.408 MPa</td><td>3.70</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <div class="gallery">
-        <div class="gallery-row">
-          <figure style="--r: 3.513">
-            <a href="../images/drone-frame/drone-frame-outcomes.webp"><img src="../images/drone-frame/drone-frame-outcomes.webp" width="1405" height="400" loading="lazy" alt="Fusion outcome explorer showing four recommended outcomes: Outcomes 1, 5 and 7 converged, Outcome 6 completed."></a>
-            <figcaption><b>Fig. 3</b> · Recommended outcomes in Fusion's explorer. Each build direction gives a different shape.</figcaption>
-          </figure>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="doc-section">
       <h2>The chosen design</h2>
       <div class="doc-body">
-        <p>I chose Outcome 7 (Fig. 1 and Fig. 4). It weighs 0.179 kg, less than half the 0.435 kg of the heaviest outcome (Outcome 2), and its minimum safety factor is 4.44 against a target of 1.</p>
+        <p>Fusion generated many outcomes across more than 100 iterations, with different build directions. I chose Outcome 7 (Fig. 1 and Fig. 3): it weighs 0.179 kg, and its minimum safety factor is 4.44 against a target of 1.</p>
         <table class="title-block">
           <tbody>
           <tr><th scope="row">Mass</th><td>0.179 kg</td></tr>
@@ -135,7 +103,7 @@
         <div class="gallery-row">
           <figure style="--r: 2.127">
             <a href="../images/drone-frame/drone-frame-stress.webp"><img src="../images/drone-frame/drone-frame-stress.webp" width="1255" height="590" loading="lazy" alt="The chosen frame coloured by stress: mostly green and blue, meaning ideal to low stress, with no red areas."></a>
-            <figcaption><b>Fig. 4</b> · Stress across the chosen design: mostly in the ideal (green) to low (blue) range, with no high-stress (red) areas.</figcaption>
+            <figcaption><b>Fig. 3</b> · Stress across the chosen design: mostly in the ideal (green) to low (blue) range, with no high-stress (red) areas.</figcaption>
           </figure>
         </div>
         </div>
@@ -145,13 +113,13 @@
     <section class="doc-section">
       <h2>Simulation</h2>
       <div class="doc-body">
-        <p>I also set up a static stress study in Fusion's simulation workspace (Fig. 5). The load case has gravity, 12 forces, 4 moments, a point mass and a fixed constraint, meshed with a model-based average element size.</p>
+        <p>I also set up a static stress study in Fusion's simulation workspace (Fig. 4). The load case has gravity, 12 forces, 4 moments, a point mass and a fixed constraint, meshed with a model-based average element size.</p>
         <p><span class="todo">TODO: simulation results</span></p>
         <div class="gallery">
         <div class="gallery-row">
           <figure style="--r: 2.244">
             <a href="../images/drone-frame/drone-frame-load-case.webp"><img src="../images/drone-frame/drone-frame-load-case.webp" width="1010" height="450" loading="lazy" alt="A drone frame in Fusion simulation, coloured green as fully fixed, with blue force arrows at each motor mount and a yellow point-mass arrow in the middle."></a>
-            <figcaption><b>Fig. 5</b> · Static stress study: forces and moments at the motor mounts, a point mass in the middle.</figcaption>
+            <figcaption><b>Fig. 4</b> · Static stress study: forces and moments at the motor mounts, a point mass in the middle.</figcaption>
           </figure>
         </div>
         </div>
@@ -161,7 +129,7 @@
     <section class="doc-section">
       <h2>Preparing to print</h2>
       <div class="doc-body">
-        <p>I exported the chosen design and set it up in Bambu Studio for a Bambu Lab A1 printer (Fig. 6). The frame is 230 × 230 × 40.27 mm. The slicer profile uses PLA, while the generative study was run for ABS.</p>
+        <p>I exported the chosen design and set it up in Bambu Studio for a Bambu Lab A1 printer (Fig. 5). The frame is 230 × 230 × 40.27 mm. The slicer profile uses PLA, while the generative study was run for ABS.</p>
         <table class="title-block">
           <tbody>
           <tr><th scope="row">Printer</th><td>Bambu Lab A1, 0.4 mm nozzle</td></tr>
@@ -176,7 +144,7 @@
         <div class="gallery-row">
           <figure style="--r: 1.681">
             <img src="../images/drone-frame/drone-frame-slicer.webp" width="1210" height="720" loading="lazy" alt="The blue drone frame on the build plate in Bambu Studio.">
-            <figcaption><b>Fig. 6</b> · The chosen frame on the build plate in Bambu Studio.</figcaption>
+            <figcaption><b>Fig. 5</b> · The chosen frame on the build plate in Bambu Studio.</figcaption>
           </figure>
         </div>
         </div>

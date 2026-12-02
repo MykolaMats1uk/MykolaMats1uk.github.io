@@ -14,9 +14,9 @@ This file is public once pushed, so add only what you are happy to publish.
 - Preserve geometry: four motor mounts and mounting points in the middle. Obstacles: four motors, central box, side unit. Loads on each motor mount, point mass in the middle.
 - Material: ABS plastic
 - Manufacturing: additive, unrestricted and all build directions, overhang angle 45.0°, minimum thickness 2.00 mm
-- Safety factor limits used in different runs: 1, 1.5, 2.1
+- Safety factor limits seen in my screenshots: 1, 1.5, 2.1 (not the full set of runs)
 
-## Outcomes (final iteration)
+## Outcomes (a few of many: I ran more than 100 iterations with many more outcomes; the comparison table was removed from the page)
 - Outcome 2: X+, SF limit 1, 410,294.966 mm³, 0.435 kg, max von Mises 1.325 MPa, min SF 15.089, converged
 - Outcome 6: Y-, SF limit 1, 112,875.921 mm³, 0.12 kg, 5.661 MPa, min SF 3.533, completed (not converged)
 - Outcome 7: Z-, SF limit 1, 168,716.714 mm³, 0.179 kg, 4.505 MPa, min SF 4.439, max displacement 1.539 mm, first mode 111.951 Hz, converged. CHOSEN (exported as "design 7").
@@ -37,7 +37,6 @@ This file is public once pushed, so add only what you are happy to publish.
 ## Images
 - drone-frame-outcome.webp: chosen Outcome 7, design preview
 - drone-frame-setup.webp: generative design setup
-- drone-frame-outcomes.webp: recommended outcomes in the explorer
 - drone-frame-stress.webp: stress view of Outcome 7
 - drone-frame-load-case.webp: Frame 3 static stress load case
 - drone-frame-slicer.webp: frame in Bambu Studio
