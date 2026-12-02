@@ -13,7 +13,7 @@ My personal portfolio as a second-year Mechanical Engineering student at Trinity
 | [Sentinel robot](https://mykolamats1uk.github.io/projects/sentinel.html) | A two-robot air-quality monitor for the E3 MakerSpace, with scroll-driven exploded views of both robots |
 | [2 m glider](https://mykolamats1uk.github.io/projects/glider-2m.html) | My first major glider, designed and built by hand |
 | [3 m glider](https://mykolamats1uk.github.io/projects/glider-3m.html) | An FPV glider I'm building now |
-| [Drone frame](https://mykolamats1uk.github.io/projects/drone-frame.html) | An FPV drone frame shaped by topology optimisation in Fusion |
+| [Drone frame](https://mykolamats1uk.github.io/projects/drone-frame.html) | An FPV drone frame shaped by topology optimisation in Fusion, with a 3D model you can rotate and zoom |
 
 ## How it's built
 
@@ -22,6 +22,7 @@ My personal portfolio as a second-year Mechanical Engineering student at Trinity
 - Self-hosted fonts: Archivo, IBM Plex Sans and IBM Plex Mono.
 - Every page works without JavaScript, and all motion switches off when a visitor's device is set to reduce motion.
 - The exploded views use SolidWorks renders of my CAD models, cut out and layered as WebP images.
+- The drone frame's 3D model is drawn with plain WebGL from a simplified mesh of my Fusion export.
 
 ## Folder structure
 
@@ -32,6 +33,8 @@ css/style.css              Site styles
 css/explode.css            Exploded-view styles (Sentinel page only)
 js/site.js                 Scroll animations and the header
 js/explode.js              Exploded-view animation (Sentinel page only)
+js/model-viewer.js         3D model viewer (drone frame page only)
+models/                    Simplified 3D meshes for the viewer
 js/vendor/                 Self-hosted GSAP, ScrollTrigger and Lenis
 images/                    Photos, backgrounds and exploded-view layers
 fonts/                     Self-hosted fonts (SIL Open Font License)
