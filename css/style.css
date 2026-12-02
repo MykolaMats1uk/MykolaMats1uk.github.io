@@ -623,6 +623,17 @@ figure img { border: 1px solid var(--rule); border-radius: 12px; }
 .title-block tr:last-child th, .title-block tr:last-child td { border-bottom: 0; }
 .title-block th { background: var(--tint); }
 
+/* Multi-column data tables (e.g. wing sections): numbers in mono, header row on sand.
+   The wrapper scrolls sideways on narrow phones instead of squashing the columns. */
+.table-scroll { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; }
+.table-scroll .title-block { margin: 0; min-width: 34rem; }
+.data-table th { width: auto; }
+.data-table thead th { vertical-align: bottom; }
+.data-table tbody th { background: var(--surface); }
+.data-table td { font-family: var(--mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.data-table td.name { font-family: var(--sans); font-size: 0.9375rem; }
+.data-table caption { caption-side: bottom; padding: 0.6rem 0.75rem 0; text-align: left; color: var(--muted); font-size: 0.875rem; }
+
 .gallery {
   display: grid;
   gap: 1.5rem;

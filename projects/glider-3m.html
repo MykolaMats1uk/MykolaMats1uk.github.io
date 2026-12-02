@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=16">
+  <link rel="stylesheet" href="../css/style.css?v=17">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -106,10 +106,12 @@
           <tr><th scope="row">Wing area</th><td>0.49 m² (design)</td></tr>
           <tr><th scope="row">Aspect ratio</th><td>18.2 (design)</td></tr>
           <tr><th scope="row">Chord</th><td>0.220 m at the root, 0.171 m mean aerodynamic chord, taper ratio 0.5</td></tr>
-          <tr><th scope="row">Airfoils compared</th><td>AG40d, HQ 2.5/9, MH32, SD7032 <span class="todo">TODO: which airfoil the wing uses where</span></td></tr>
+          <tr><th scope="row">Wing airfoils</th><td>SD7032 from the root to 0.4 m, MH32 at 0.8 m, AG40d from 1.15 m out <span class="todo">TODO: tip section</span></td></tr>
+          <tr><th scope="row">Dihedral and twist</th><td>1° dihedral on the inner panels, 2° on the outer panels; washout from 1.15 m, reaching −2.5° at the tip</td></tr>
           <tr><th scope="row">Mass</th><td>2.0 kg used in the analysis <span class="todo">TODO: target or actual?</span></td></tr>
           <tr><th scope="row">Wing loading</th><td>About 4.1 kg/m² at the 2.0 kg analysis mass</td></tr>
-          <tr><th scope="row">Tail</th><td>Elevator 0.05 m², 0.86 m behind the wing (tail volume 0.47); fin 0.03 m²</td></tr>
+          <tr><th scope="row">Elevator</th><td>0.54 m span, 0.05 m², chord 0.100 m tapering to 0.070 m, HT 14 to HT 12 airfoils; 0.86 m behind the wing (tail volume 0.47)</td></tr>
+          <tr><th scope="row">Fin</th><td>0.24 m tall, 0.03 m², chord 0.145 m tapering to 0.100 m, HT 14 airfoil</td></tr>
           <tr><th scope="row">Controls</th><td><span class="todo">TODO</span></td></tr>
           </tbody>
         </table>
@@ -126,6 +128,23 @@
 
         <h3>2. Aircraft model</h3>
         <p>I built the whole aircraft in XFLR5's plane editor (Fig. 1). The 3.00 m wing has 0.49 m² of area, an aspect ratio of 18.2 and a taper ratio of 0.5. It is set at 2° to the fuselage, with 2.5° of washout (negative twist) at the tips. The elevator (0.05 m²) sits 0.86 m behind the wing, giving a tail volume of 0.47, and the fin is 0.03 m². The model has 2,861 panels.</p>
+        <p>The wing is built from sections, each with its own chord, dihedral, twist and airfoil. The higher-lift SD7032 sits at the root, MH32 in the middle and AG40d towards the tip, where the washout starts. The tail uses HT 14 and HT 12 airfoils.</p>
+        <div class="table-scroll">
+        <table class="title-block data-table">
+          <caption>Half-wing sections (the other half is a mirror image). <span class="todo">TODO: sections beyond 1.4 m</span></caption>
+          <thead>
+            <tr><th scope="col">Span position</th><th scope="col">Chord</th><th scope="col">LE offset</th><th scope="col">Dihedral</th><th scope="col">Twist</th><th scope="col">Airfoil</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.000 m</td><td>0.220 m</td><td>0.000 m</td><td>1.0°</td><td>0.0°</td><td class="name">SD7032</td></tr>
+            <tr><td>0.200 m</td><td>0.205 m</td><td>0.004 m</td><td>1.0°</td><td>0.0°</td><td class="name">SD7032</td></tr>
+            <tr><td>0.400 m</td><td>0.191 m</td><td>0.007 m</td><td>1.0°</td><td>0.0°</td><td class="name">SD7032</td></tr>
+            <tr><td>0.800 m</td><td>0.161 m</td><td>0.015 m</td><td>1.0°</td><td>0.0°</td><td class="name">MH32</td></tr>
+            <tr><td>1.150 m</td><td>0.134 m</td><td>0.021 m</td><td>2.0°</td><td>−0.8°</td><td class="name">AG40d</td></tr>
+            <tr><td>1.400 m</td><td>0.117 m</td><td>0.026 m</td><td>2.0°</td><td>−1.8°</td><td class="name">AG40d</td></tr>
+          </tbody>
+        </table>
+        </div>
 
         <h3>3. Wing analysis (lifting-line)</h3>
         <p>I ran a lifting-line analysis of the wing at a fixed 11 m/s, from −2° to 10° angle of attack in 0.5° steps, with a 2.0 kg mass (Fig. 4). The best lift-to-drag ratio was about 32, near 4.5°. At 4.5° the wing gave CL 0.698, CD 0.022 and CL/CD 31.9, with a span efficiency of 0.968; Fig. 3 shows its lift distribution across the span. The minimum sink rate was about 0.3 m/s, around 6°.</p>
