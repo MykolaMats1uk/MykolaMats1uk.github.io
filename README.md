@@ -22,7 +22,7 @@ My personal portfolio as a second-year Mechanical Engineering student at Trinity
 - Self-hosted fonts: Archivo, IBM Plex Sans and IBM Plex Mono.
 - Every page works without JavaScript, and all motion switches off when a visitor's device is set to reduce motion.
 - The exploded views use SolidWorks renders of my CAD models, cut out and layered as WebP images.
-- The drone frame's 3D model is drawn with plain WebGL from a simplified mesh of my Fusion export.
+- The drone frame's 3D model is drawn with plain WebGL from a mesh exported from Fusion.
 
 ## Folder structure
 

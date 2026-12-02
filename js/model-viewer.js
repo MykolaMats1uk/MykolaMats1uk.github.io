@@ -5,9 +5,11 @@
    <img> inside. Without JavaScript or WebGL the image stays; with them, a canvas
    replaces it once the mesh has loaded.
 
-   Mesh file (written from the Fusion export): "MSH1", vertex count, triangle count
-   (uint32), position minimum and scale (3 x float32 each), quantised uint16
-   positions, padding to 4 bytes, then uint32 triangle indices.
+   Mesh file (converted from the STL I export from Fusion): "MSH2", vertex count,
+   triangle count (uint32), position minimum and scale (3 x float32 each),
+   quantised uint16 positions, padding to 4 bytes, int8 normals (x, y, z, pad),
+   then uint32 triangle indices. Normals are precomputed with a 35° crease angle,
+   so flat faces stay flat and sharp edges stay sharp.
 
    Controls: drag to rotate. To zoom, scroll or pinch once the viewer is active
    (click or tap it first), or use the buttons. Arrow keys rotate, + and − zoom,
@@ -60,14 +62,15 @@
   function parse(buf) {
     var dv = new DataView(buf);
     var magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
-    if (magic !== "MSH1") throw new Error("Not a mesh file");
+    if (magic !== "MSH2") throw new Error("Not a mesh file");
     var nv = dv.getUint32(4, true), nt = dv.getUint32(8, true);
     var min = [dv.getFloat32(12, true), dv.getFloat32(16, true), dv.getFloat32(20, true)];
     var sc = [dv.getFloat32(24, true), dv.getFloat32(28, true), dv.getFloat32(32, true)];
     var q = new Uint16Array(buf, 36, nv * 3);
     var off = 36 + nv * 6;
     off += (4 - (off % 4)) % 4;
-    var idx = new Uint32Array(buf, off, nt * 3);
+    var nrm = new Int8Array(buf, off, nv * 4);
+    var idx = new Uint32Array(buf, off + nv * 4, nt * 3);
 
     // Dequantise and centre the model on its bounding box
     var pos = new Float32Array(nv * 3);
@@ -89,22 +92,6 @@
       var dz = pos[i * 3 + 2] -= mid[2];
       var r = dx * dx + dy * dy + dz * dz;
       if (r > radius) radius = r;
-    }
-
-    // Smooth vertex normals, weighted by triangle area
-    var nrm = new Float32Array(nv * 3);
-    for (i = 0; i < nt; i++) {
-      var a = idx[i * 3] * 3, b = idx[i * 3 + 1] * 3, c = idx[i * 3 + 2] * 3;
-      var ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
-      var wx = pos[c] - pos[a], wy = pos[c + 1] - pos[a + 1], wz = pos[c + 2] - pos[a + 2];
-      var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
-      nrm[a] += nx; nrm[a + 1] += ny; nrm[a + 2] += nz;
-      nrm[b] += nx; nrm[b + 1] += ny; nrm[b + 2] += nz;
-      nrm[c] += nx; nrm[c + 1] += ny; nrm[c + 2] += nz;
-    }
-    for (i = 0; i < nv; i++) {
-      var l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1;
-      nrm[i * 3] /= l; nrm[i * 3 + 1] /= l; nrm[i * 3 + 2] /= l;
     }
     return { pos: pos, nrm: nrm, idx: idx, count: nt * 3, radius: Math.sqrt(radius) };
   }
@@ -174,7 +161,7 @@
       buffer(gl.ARRAY_BUFFER, mesh.nrm);
       var aNormal = gl.getAttribLocation(prog, "aNormal");
       gl.enableVertexAttribArray(aNormal);
-      gl.vertexAttribPointer(aNormal, 3, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribPointer(aNormal, 3, gl.BYTE, true, 4, 0);
       buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
 
       var uMVP = gl.getUniformLocation(prog, "uMVP");
