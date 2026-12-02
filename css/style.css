@@ -815,14 +815,16 @@ p { text-wrap: pretty; }
 .page-head--projects .page-head-bg { background-image: url("../images/backgrounds/parts.jpg"); }
 .page-head--about .page-head-bg { background-image: url("../images/backgrounds/stand.jpg"); }
 
-/* The 3 m glider has no photos yet: a plain drawing-sheet grid instead of a borrowed picture */
-.page-head--glider3 .page-head-bg {
+/* Projects with no photos yet: a plain drawing-sheet grid instead of a borrowed picture */
+.page-head--glider3 .page-head-bg,
+.page-head--drone .page-head-bg {
   background-image:
     repeating-linear-gradient(0deg, transparent 0 39px, rgba(224, 144, 90, 0.12) 39px 40px),
     repeating-linear-gradient(90deg, transparent 0 39px, rgba(224, 144, 90, 0.12) 39px 40px);
 }
 
-.page-head--glider3 .page-head-bg::after { background: transparent; }
+.page-head--glider3 .page-head-bg::after,
+.page-head--drone .page-head-bg::after { background: transparent; }
 
 .page-head-inner {
   display: grid;

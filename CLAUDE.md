@@ -19,6 +19,7 @@ My personal engineering portfolio, hosted on GitHub Pages. I'm a second-year mec
 - About page
 - Projects index
 - One page each for the Sentinel robot (finished), the 2 m glider (finished) and the 3 m glider (in progress)
+- Added since: the topology-optimised drone frame (in progress), on the Projects page only; the home page keeps three project cards
 
 Other projects come later.
 
@@ -32,13 +33,14 @@ Other projects come later.
 │   ├── index.html
 │   ├── sentinel.html
 │   ├── glider-2m.html
-│   └── glider-3m.html
+│   ├── glider-3m.html
+│   └── drone-frame.html
 ├── css/style.css
 ├── fonts/                (self-hosted WOFF2, SIL Open Font License)
 ├── js/site.js
 ├── js/vendor/{gsap,ScrollTrigger,lenis}.min.js
-├── images/{profile,sentinel,glider-2m,glider-3m,backgrounds}/
-├── content/{site,home,about,sentinel,glider-2m,glider-3m}.md
+├── images/{profile,sentinel,glider-2m,glider-3m,drone-frame,backgrounds}/
+├── content/{site,home,about,sentinel,glider-2m,glider-3m,drone-frame}.md
 ├── .nojekyll
 ├── CLAUDE.md
 └── README.md

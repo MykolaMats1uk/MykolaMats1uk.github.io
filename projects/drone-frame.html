@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drone frame | Mykola Matsiuk</title>
+  <meta name="description" content="A topology-optimised FPV drone frame, generated in Autodesk Fusion and prepared for 3D printing by Mykola Matsiuk.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=18">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../index.html">Mykola Matsiuk</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../projects/index.html" aria-current="true">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--drone on-dark">
+      <div class="page-head-bg" aria-hidden="true"></div>
+      <div class="wrap page-head-inner">
+        <div class="page-head-text">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Projects</a> <span aria-hidden="true">/</span> 04 · Topology optimisation</nav>
+          <h1>Drone frame</h1>
+          <p class="lead">An FPV drone frame shaped by topology optimisation: the software keeps material only where the loads need it, so the frame is as light as possible for the strength it needs.</p>
+        </div>
+        <table class="title-block">
+          <tbody>
+          <tr><th scope="row">Status</th><td><span class="status">In progress</span></td></tr>
+          <tr><th scope="row">Started</th><td><span class="todo">TODO: start date</span></td></tr>
+          <tr><th scope="row">Method</th><td>Generative design (topology optimisation) in Autodesk Fusion</td></tr>
+          <tr><th scope="row">Chosen design</th><td>0.179 kg, minimum safety factor 4.4</td></tr>
+          <tr><th scope="row">Size</th><td>230 × 230 × 40 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="wrap doc">
+    <figure class="cover">
+      <img src="../images/drone-frame/drone-frame-outcome.webp" width="1040" height="590" alt="Grey generated drone frame: four round motor mounts joined by organic, branching arms around a rectangular central tray, with two curved hooks on one side.">
+      <figcaption><b>Fig. 1</b> · The design I chose: Outcome 7 from my Fusion generative design study.</figcaption>
+    </figure>
+
+    <section class="doc-section">
+      <h2>Why topology optimisation</h2>
+      <div class="doc-body">
+        <p>A drone has to carry its own frame, so every gram in the structure costs flight time and agility. Topology optimisation can cut a part's mass by up to 50% while keeping its strength.</p>
+        <p>Instead of drawing the frame myself, I describe the problem: where the frame must connect, what it must keep clear of, which loads it carries, the material and how it will be made. The software then starts from a solid block of design space and repeatedly removes material that isn't carrying load, until only the load paths are left. The result is the organic, branching shape in Fig. 1.</p>
+        <p>My aim was to cut the weight while keeping stiffness and strength, and to model the external and internal forces the frame sees in flight.</p>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Study setup</h2>
+      <div class="doc-body">
+        <p>I set up the study in Fusion's generative design workspace (Fig. 2). Green faces are preserved geometry, the places where the frame must connect: the four motor mounts and the mounting points for the parts in the middle. Red bodies are obstacles the frame must keep clear of: the four motors, the central box and the unit on the side. Blue arrows are the loads, and the yellow arrow is a point mass.</p>
+        <table class="title-block">
+          <tbody>
+          <tr><th scope="row">Material</th><td>ABS plastic</td></tr>
+          <tr><th scope="row">Manufacturing</th><td>Additive (3D printing), every build direction allowed</td></tr>
+          <tr><th scope="row">Overhang angle</th><td>45°</td></tr>
+          <tr><th scope="row">Minimum thickness</th><td>2.00 mm</td></tr>
+          <tr><th scope="row">Safety factor targets</th><td>1, 1.5 and 2.1, in separate runs</td></tr>
+          </tbody>
+        </table>
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 1.390">
+            <img src="../images/drone-frame/drone-frame-setup.webp" width="1070" height="770" loading="lazy" alt="Fusion generative design setup: red motor cylinders and boxes as obstacles, green preserved faces, and blue load arrows on each motor mount.">
+            <figcaption><b>Fig. 2</b> · Study setup: preserved geometry (green), obstacles (red), loads (blue) and a point mass (yellow).</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Outcomes</h2>
+      <div class="doc-body">
+        <p>Fusion generated a set of outcomes, each solved for a different build direction (Fig. 3). In the run shown in Fig. 3 the mass ranged from 0.118 to 0.289 kg and the maximum von Mises stress from 3.5 to 20.1 MPa. Outcome 6 never converged: in both runs the solver could not meet all its limits, so it stopped at "completed".</p>
+        <div class="table-scroll">
+        <table class="title-block data-table">
+          <caption>Outcomes I compared, from Fusion's results (final iteration of each).</caption>
+          <thead>
+            <tr><th scope="col">Outcome</th><th scope="col">Build direction</th><th scope="col">Safety factor target</th><th scope="col">Mass</th><th scope="col">Max stress</th><th scope="col">Min safety factor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Outcome 2</td><td>X+</td><td>1</td><td>0.435 kg</td><td>1.325 MPa</td><td>15.09</td></tr>
+            <tr><td class="name">Outcome 7 (chosen)</td><td>Z−</td><td>1</td><td>0.179 kg</td><td>4.505 MPa</td><td>4.44</td></tr>
+            <tr><td class="name">Outcome 6 (did not converge)</td><td>Y−</td><td>1</td><td>0.120 kg</td><td>5.661 MPa</td><td>3.53</td></tr>
+            <tr><td class="name">Outcome 5</td><td>X−</td><td>1.5</td><td>0.142 kg</td><td>5.934 MPa</td><td>3.37</td></tr>
+            <tr><td class="name">Outcome 7</td><td>Z−</td><td>2.1</td><td>0.154 kg</td><td>4.167 MPa</td><td>4.80</td></tr>
+            <tr><td class="name">Outcome 6 (did not converge)</td><td>Y−</td><td>2.1</td><td>0.118 kg</td><td>5.408 MPa</td><td>3.70</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 3.513">
+            <a href="../images/drone-frame/drone-frame-outcomes.webp"><img src="../images/drone-frame/drone-frame-outcomes.webp" width="1405" height="400" loading="lazy" alt="Fusion outcome explorer showing four recommended outcomes: Outcomes 1, 5 and 7 converged, Outcome 6 completed."></a>
+            <figcaption><b>Fig. 3</b> · Recommended outcomes in Fusion's explorer. Each build direction gives a different shape.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>The chosen design</h2>
+      <div class="doc-body">
+        <p>I chose Outcome 7 (Fig. 1 and Fig. 4). It weighs 0.179 kg, less than half the 0.435 kg of the heaviest outcome (Outcome 2), and its minimum safety factor is 4.44 against a target of 1.</p>
+        <table class="title-block">
+          <tbody>
+          <tr><th scope="row">Mass</th><td>0.179 kg</td></tr>
+          <tr><th scope="row">Volume</th><td>168,717 mm³</td></tr>
+          <tr><th scope="row">Max von Mises stress</th><td>4.505 MPa</td></tr>
+          <tr><th scope="row">Minimum safety factor</th><td>4.44 (target 1)</td></tr>
+          <tr><th scope="row">Max displacement</th><td>1.539 mm</td></tr>
+          <tr><th scope="row">First natural frequency</th><td>111.951 Hz</td></tr>
+          <tr><th scope="row">Build direction</th><td>Z−</td></tr>
+          </tbody>
+        </table>
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 2.127">
+            <a href="../images/drone-frame/drone-frame-stress.webp"><img src="../images/drone-frame/drone-frame-stress.webp" width="1255" height="590" loading="lazy" alt="The chosen frame coloured by stress: mostly green and blue, meaning ideal to low stress, with no red areas."></a>
+            <figcaption><b>Fig. 4</b> · Stress across the chosen design: mostly in the ideal (green) to low (blue) range, with no high-stress (red) areas.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Simulation</h2>
+      <div class="doc-body">
+        <p>I also set up a static stress study in Fusion's simulation workspace (Fig. 5). The load case has gravity, 12 forces, 4 moments, a point mass and a fixed constraint, meshed with a model-based average element size.</p>
+        <p><span class="todo">TODO: simulation results</span></p>
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 2.244">
+            <a href="../images/drone-frame/drone-frame-load-case.webp"><img src="../images/drone-frame/drone-frame-load-case.webp" width="1010" height="450" loading="lazy" alt="A drone frame in Fusion simulation, coloured green as fully fixed, with blue force arrows at each motor mount and a yellow point-mass arrow in the middle."></a>
+            <figcaption><b>Fig. 5</b> · Static stress study: forces and moments at the motor mounts, a point mass in the middle.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Preparing to print</h2>
+      <div class="doc-body">
+        <p>I exported the chosen design and set it up in Bambu Studio for a Bambu Lab A1 printer (Fig. 6). The frame is 230 × 230 × 40.27 mm. The slicer profile uses PLA, while the generative study was run for ABS.</p>
+        <table class="title-block">
+          <tbody>
+          <tr><th scope="row">Printer</th><td>Bambu Lab A1, 0.4 mm nozzle</td></tr>
+          <tr><th scope="row">Filament</th><td>PLA Basic</td></tr>
+          <tr><th scope="row">Layer height</th><td>0.20 mm</td></tr>
+          <tr><th scope="row">Walls</th><td>2</td></tr>
+          <tr><th scope="row">Top and bottom</th><td>5 top layers, 3 bottom layers</td></tr>
+          <tr><th scope="row">Infill</th><td>40%, grid</td></tr>
+          </tbody>
+        </table>
+        <div class="gallery">
+        <div class="gallery-row">
+          <figure style="--r: 1.681">
+            <img src="../images/drone-frame/drone-frame-slicer.webp" width="1210" height="720" loading="lazy" alt="The blue drone frame on the build plate in Bambu Studio.">
+            <figcaption><b>Fig. 6</b> · The chosen frame on the build plate in Bambu Studio.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>What's next</h2>
+      <div class="doc-body">
+        <p><span class="todo">TODO: printing, testing and what you would change</span></p>
+      </div>
+    </section>
+    </div>
+
+    <nav class="pager wrap" aria-label="More projects">
+        <a class="pager-link pager-prev" href="glider-3m.html">
+          <span class="pager-label">← Previous project</span>
+          <span class="pager-title">3 m glider</span>
+        </a>
+        <span></span>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-cta">Hiring a summer 2027 engineering intern?</p>
+      <ul class="actions">
+        <li><a class="button" href="mailto:matsiukm@tcd.ie">matsiukm@tcd.ie</a></li>
+        <li><a class="button" href="https://www.linkedin.com/in/mykola-matsiuk-b7b0a23a3">LinkedIn</a></li>
+      </ul>
+      <p class="footer-meta">Mykola Matsiuk · Mechanical Engineering, Trinity College Dublin</p>
+    </div>
+  </footer>
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/site.js?v=11" defer></script>
+</body>
+</html>
