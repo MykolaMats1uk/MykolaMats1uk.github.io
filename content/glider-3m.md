@@ -37,7 +37,7 @@ This file is public once pushed, so add only what you are happy to publish.
 
 ## Specs (value, unit, target or actual)
 - Wingspan: 3 m
-- Airfoil:All later
+- Airfoils: SD7032, MH32, AG40d -02f, AG43d -02f (positions in the wing-sections list below)
 - Mass:
 - Wing area:
 - Wing loading:
@@ -51,7 +51,7 @@ From my XFLR5 screenshots (15–16 October 2026). All simulation, nothing flown 
 - Plane model: span 3.00 m, wing area 0.493 m², root chord 0.220 m, MAC 0.171 m, tip twist -2.5°, aspect ratio 18.237, taper 0.5, sweep 0.019°. Wing tilt 2°. Elevator x 0.89 m, z 0.25 m, tilt 0.4°, area 0.05 m², lever arm 0.86 m. Fin x 0.85 m, area 0.03 m². Tail volume 0.47. 2861 panels.
 - LLT, type 1 fixed speed 11 m/s, alpha -2 to 10 step 0.5, mass 2.0 kg, CoG x 0: best CL/CD about 32 near 4.5°; min sink about 0.3 m/s near 6°.
 - OpPoint at 4.5° (LLT): CL 0.698, CD 0.022, CL/CD 31.892, efficiency 0.968, Cm -0.299.
-- Wing sections (XFLR5 wing editor, half wing, symmetric): y 0.000 m chord 0.220 offset 0.000 dihedral 1.0 twist 0.00 SD7032; y 0.200 chord 0.205 offset 0.004 dih 1.0 twist 0 SD7032; y 0.400 chord 0.191 offset 0.007 dih 1.0 twist 0 SD7032; y 0.800 chord 0.161 offset 0.015 dih 1.0 twist 0 MH32; y 1.150 chord 0.134 offset 0.021 dih 2.0 twist -0.80 AG40d -02f; y 1.400 chord 0.117 offset 0.026 dih 2.0 twist -1.80 AG40d -02f. Rows after 1.4 m not shown in my screenshot.
+- Wing sections (XFLR5 wing editor, half wing, symmetric): y 0.000 m chord 0.220 offset 0.000 dihedral 1.0 twist 0.00 SD7032; y 0.200 chord 0.205 offset 0.004 dih 1.0 twist 0 SD7032; y 0.400 chord 0.191 offset 0.007 dih 1.0 twist 0 SD7032; y 0.800 chord 0.161 offset 0.015 dih 1.0 twist 0 MH32; y 1.150 chord 0.134 offset 0.021 dih 2.0 twist -0.80 AG40d -02f; y 1.400 chord 0.117 offset 0.026 dih 2.0 twist -1.80 AG40d -02f. y 1.500 chord 0.110 offset 0.028 twist -2.50 AG43d -02f (tip). Mean geometric chord 0.16 m, 2128 VLM panels.
 - Elevator: span 0.54 m, area 0.05 m², root chord 0.100 m (HT 14), tip y 0.270 m chord 0.070 m offset 0.025 (HT12), AR 6.35, taper 0.70, sweep 3.71°. Position x 0.895 m, z 0.240 m, tilt 0.4°.
 - Fin: y 0 chord 0.145 m to y 0.240 m chord 0.100 m, offset 0.045, HT 14 both ends, area 0.03 m², sweep 8.00°. Position x 0.850 m.
 - VLM2 whole plane, 11 m/s, 2.0 kg, CoG x 0.1 m: Cm falls with alpha (stable in pitch); best CL/CD about 26 near 3°; min sink about 0.35 m/s.
