@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=19">
+  <link rel="stylesheet" href="../css/style.css?v=21">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,8 @@
           <tr><th scope="row">Status</th><td><span class="status">In progress</span></td></tr>
           <tr><th scope="row">Started</th><td><span class="todo">TODO: start date</span></td></tr>
           <tr><th scope="row">Method</th><td>Generative design (topology optimisation) in Autodesk Fusion</td></tr>
-          <tr><th scope="row">Chosen design</th><td>0.179 kg, minimum safety factor 4.4</td></tr>
+          <tr><th scope="row">Chosen design</th><td>Minimum safety factor 4.4</td></tr>
+          <tr><th scope="row">Print</th><td>132 g of PETG, about 9.5 hours</td></tr>
           <tr><th scope="row">Size</th><td>230 × 230 × 40 mm</td></tr>
           </tbody>
         </table>
@@ -82,10 +83,10 @@
     <section class="doc-section">
       <h2>The chosen design</h2>
       <div class="doc-body">
-        <p>Fusion generated many outcomes across more than 100 iterations, with different build directions. I chose Outcome 7 (Fig. 1 and Fig. 3); Figs. 4 to 7 show it from each side. It weighs 0.179 kg, and its minimum safety factor is 4.44 against a target of 1.</p>
+        <p>Fusion generated many outcomes across more than 100 iterations, with different build directions. I chose Outcome 7 (Fig. 1 and Fig. 3); Figs. 4 to 7 show it from each side. Its minimum safety factor is 4.44 against a target of 1. Fusion puts it at 0.179 kg as a solid ABS part; printed in PETG with 25% infill, the frame itself uses 132 g of filament.</p>
         <table class="title-block">
           <tbody>
-          <tr><th scope="row">Mass</th><td>0.179 kg</td></tr>
+          <tr><th scope="row">Mass (Fusion, solid ABS)</th><td>0.179 kg</td></tr>
           <tr><th scope="row">Volume</th><td>168,717 mm³</td></tr>
           <tr><th scope="row">Max von Mises stress</th><td>4.505 MPa</td></tr>
           <tr><th scope="row">Minimum safety factor</th><td>4.44 (target 1)</td></tr>
@@ -146,22 +147,22 @@
     <section class="doc-section">
       <h2>Preparing to print</h2>
       <div class="doc-body">
-        <p>I exported the chosen design and set it up in Bambu Studio for a Bambu Lab A1 printer (Fig. 9). The frame is 230 × 230 × 40.27 mm. The slicer profile uses PLA, while the generative study was run for ABS.</p>
+        <p>I exported the chosen design and sliced it in Bambu Studio for a Bambu Lab A1 printer, in PETG (Fig. 9). The frame is 230 × 230 × 40.27 mm. The generative study was run for ABS.</p>
         <table class="title-block">
           <tbody>
           <tr><th scope="row">Printer</th><td>Bambu Lab A1, 0.4 mm nozzle</td></tr>
-          <tr><th scope="row">Filament</th><td>PLA Basic</td></tr>
+          <tr><th scope="row">Filament</th><td>Generic PETG</td></tr>
           <tr><th scope="row">Layer height</th><td>0.20 mm</td></tr>
-          <tr><th scope="row">Walls</th><td>2</td></tr>
-          <tr><th scope="row">Top and bottom</th><td>5 top layers, 3 bottom layers</td></tr>
-          <tr><th scope="row">Infill</th><td>40%, grid</td></tr>
+          <tr><th scope="row">Infill</th><td>25%, gyroid</td></tr>
+          <tr><th scope="row">Filament used</th><td>131.92 g for the frame, 30.57 g for supports, 162.49 g in total (53.19 m)</td></tr>
+          <tr><th scope="row">Print time</th><td>9 h 21 min printing, 9 h 33 min in total</td></tr>
           </tbody>
         </table>
         <div class="gallery">
         <div class="gallery-row">
-          <figure style="--r: 1.681">
-            <img src="../images/drone-frame/drone-frame-slicer.webp" width="1210" height="720" loading="lazy" alt="The blue drone frame on the build plate in Bambu Studio.">
-            <figcaption><b>Fig. 9</b> · The chosen frame on the build plate in Bambu Studio.</figcaption>
+          <figure style="--r: 1.331">
+            <a href="../images/drone-frame/drone-frame-slicer-petg.jpg"><img src="../images/drone-frame/drone-frame-slicer-petg.jpg" width="925" height="695" loading="lazy" alt="The sliced drone frame on the build plate in Bambu Studio, with the slicing result: 131.92 g for the model, 30.57 g of support, 9 h 33 min in total."></a>
+            <figcaption><b>Fig. 9</b> · The frame sliced in PETG, with Bambu Studio's filament and time estimates.</figcaption>
           </figure>
         </div>
         </div>
@@ -199,6 +200,6 @@
   <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../js/vendor/lenis.min.js" defer></script>
   <script src="../js/site.js?v=11" defer></script>
-  <script src="../js/model-viewer.js?v=4" defer></script>
+  <script src="../js/model-viewer.js?v=5" defer></script>
 </body>
 </html>
