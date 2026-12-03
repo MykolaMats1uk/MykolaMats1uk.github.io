@@ -286,6 +286,29 @@
       else window.addEventListener("resize", redraw);
 
       img.parentNode.insertBefore(canvas, img);
+
+      // Rotate hint: curved arrows and a label over the model, so visitors see at once
+      // that it turns. It fades out the first time they rotate it (drag or arrow keys).
+      var hint = document.createElement("div");
+      hint.className = "model-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML =
+        '<svg viewBox="0 0 240 70" width="240" height="70">' +
+        '<path d="M44 26 C 70 54, 170 54, 196 26" />' +
+        '<path d="M34 38 L 44 26 L 58 30" />' +
+        '<path d="M182 30 L 196 26 L 206 38" />' +
+        "</svg>" +
+        '<span class="model-hint-label">Drag to rotate</span>';
+      canvas.parentNode.appendChild(hint);
+      var rotateBase = rotate;
+      rotate = function (dx, dy) {
+        if (hint) {
+          fig.classList.add("has-rotated");
+          hint = null;
+        }
+        rotateBase(dx, dy);
+      };
+
       fig.classList.remove("is-loading");
       fig.classList.add("is-ready");
       redraw();

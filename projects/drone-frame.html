@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=19">
+  <link rel="stylesheet" href="../css/style.css?v=21">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,8 @@
           <tr><th scope="row">Status</th><td><span class="status">In progress</span></td></tr>
           <tr><th scope="row">Started</th><td><span class="todo">TODO: start date</span></td></tr>
           <tr><th scope="row">Method</th><td>Generative design (topology optimisation) in Autodesk Fusion</td></tr>
-          <tr><th scope="row">Chosen design</th><td>0.179 kg, minimum safety factor 4.4</td></tr>
+          <tr><th scope="row">Chosen design</th><td>Minimum safety factor 4.4</td></tr>
+          <tr><th scope="row">Print</th><td>132 g of PETG, about 9.5 hours</td></tr>
           <tr><th scope="row">Size</th><td>230 × 230 × 40 mm</td></tr>
           </tbody>
         </table>
@@ -80,35 +81,12 @@
     </section>
 
     <section class="doc-section">
-      <h2>Study setup</h2>
-      <div class="doc-body">
-        <p>I set up the study in Fusion's generative design workspace (Fig. 3). Green faces are preserved geometry, the places where the frame must connect: the four motor mounts and the mounting points for the parts in the middle. Red bodies are obstacles the frame must keep clear of: the four motors, the central box and the unit on the side. Blue arrows are the loads, and the yellow arrow is a point mass.</p>
-        <table class="title-block">
-          <tbody>
-          <tr><th scope="row">Material</th><td>ABS plastic</td></tr>
-          <tr><th scope="row">Manufacturing</th><td>Additive (3D printing), every build direction allowed</td></tr>
-          <tr><th scope="row">Overhang angle</th><td>45°</td></tr>
-          <tr><th scope="row">Minimum thickness</th><td>2.00 mm</td></tr>
-          </tbody>
-        </table>
-        <div class="gallery">
-        <div class="gallery-row">
-          <figure style="--r: 1.390">
-            <img src="../images/drone-frame/drone-frame-setup.webp" width="1070" height="770" loading="lazy" alt="Fusion generative design setup: red motor cylinders and boxes as obstacles, green preserved faces, and blue load arrows on each motor mount.">
-            <figcaption><b>Fig. 3</b> · Study setup: preserved geometry (green), obstacles (red), loads (blue) and a point mass (yellow).</figcaption>
-          </figure>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="doc-section">
       <h2>The chosen design</h2>
       <div class="doc-body">
-        <p>Fusion generated many outcomes across more than 100 iterations, with different build directions. I chose Outcome 7 (Fig. 1 and Fig. 4); Figs. 5 to 8 show it from each side. It weighs 0.179 kg, and its minimum safety factor is 4.44 against a target of 1.</p>
+        <p>Fusion generated many outcomes across more than 100 iterations, with different build directions. I chose Outcome 7 (Fig. 1 and Fig. 3); Figs. 4 to 7 show it from each side. Its minimum safety factor is 4.44 against a target of 1. Fusion puts it at 0.179 kg as a solid ABS part; printed in PETG with 25% infill, the frame itself uses 132 g of filament.</p>
         <table class="title-block">
           <tbody>
-          <tr><th scope="row">Mass</th><td>0.179 kg</td></tr>
+          <tr><th scope="row">Mass (Fusion, solid ABS)</th><td>0.179 kg</td></tr>
           <tr><th scope="row">Volume</th><td>168,717 mm³</td></tr>
           <tr><th scope="row">Max von Mises stress</th><td>4.505 MPa</td></tr>
           <tr><th scope="row">Minimum safety factor</th><td>4.44 (target 1)</td></tr>
@@ -121,7 +99,7 @@
         <div class="gallery-row">
           <figure style="--r: 2.127">
             <a href="../images/drone-frame/drone-frame-stress.webp"><img src="../images/drone-frame/drone-frame-stress.webp" width="1255" height="590" loading="lazy" alt="The chosen frame coloured by stress: mostly green and blue, meaning ideal to low stress, with no red areas."></a>
-            <figcaption><b>Fig. 4</b> · Stress across the chosen design: mostly in the ideal (green) to low (blue) range, with no high-stress (red) areas.</figcaption>
+            <figcaption><b>Fig. 3</b> · Stress across the chosen design: mostly in the ideal (green) to low (blue) range, with no high-stress (red) areas.</figcaption>
           </figure>
         </div>
         </div>
@@ -129,21 +107,21 @@
         <div class="gallery-row">
           <figure style="--r: 1.125">
             <a href="../images/drone-frame/drone-frame-top.webp"><img src="../images/drone-frame/drone-frame-top.webp" width="827" height="735" loading="lazy" alt="Top view of the drone frame: four motor mounts on curved arms around a rectangular tray with four openings."></a>
-            <figcaption><b>Fig. 5</b> · Top view.</figcaption>
+            <figcaption><b>Fig. 4</b> · Top view.</figcaption>
           </figure>
           <figure style="--r: 1.151">
             <a href="../images/drone-frame/drone-frame-bottom.webp"><img src="../images/drone-frame/drone-frame-bottom.webp" width="838" height="728" loading="lazy" alt="Bottom view of the drone frame: two diagonal arms crossing at a square mounting plate in the middle."></a>
-            <figcaption><b>Fig. 6</b> · Bottom view.</figcaption>
+            <figcaption><b>Fig. 5</b> · Bottom view.</figcaption>
           </figure>
         </div>
         <div class="gallery-row">
           <figure style="--r: 3.878">
             <a href="../images/drone-frame/drone-frame-side.webp"><img src="../images/drone-frame/drone-frame-side.webp" width="698" height="180" loading="lazy" alt="Side view of the drone frame: a slim, deep profile with large lightening openings."></a>
-            <figcaption><b>Fig. 7</b> · Side view.</figcaption>
+            <figcaption><b>Fig. 6</b> · Side view.</figcaption>
           </figure>
           <figure style="--r: 4.0">
             <a href="../images/drone-frame/drone-frame-front.webp"><img src="../images/drone-frame/drone-frame-front.webp" width="680" height="170" loading="lazy" alt="Front view of the drone frame, showing the arms sweeping down from the motor mounts."></a>
-            <figcaption><b>Fig. 8</b> · Front view.</figcaption>
+            <figcaption><b>Fig. 7</b> · Front view.</figcaption>
           </figure>
         </div>
         </div>
@@ -153,13 +131,13 @@
     <section class="doc-section">
       <h2>Simulation</h2>
       <div class="doc-body">
-        <p>I also set up a static stress study in Fusion's simulation workspace (Fig. 9). The load case has gravity, 12 forces, 4 moments, a point mass and a fixed constraint, meshed with a model-based average element size.</p>
+        <p>I also set up a static stress study in Fusion's simulation workspace (Fig. 8). The load case has gravity, 12 forces, 4 moments, a point mass and a fixed constraint, meshed with a model-based average element size.</p>
         <p><span class="todo">TODO: simulation results</span></p>
         <div class="gallery">
         <div class="gallery-row">
           <figure style="--r: 2.244">
             <a href="../images/drone-frame/drone-frame-load-case.webp"><img src="../images/drone-frame/drone-frame-load-case.webp" width="1010" height="450" loading="lazy" alt="A drone frame in Fusion simulation, coloured green as fully fixed, with blue force arrows at each motor mount and a yellow point-mass arrow in the middle."></a>
-            <figcaption><b>Fig. 9</b> · Static stress study: forces and moments at the motor mounts, a point mass in the middle.</figcaption>
+            <figcaption><b>Fig. 8</b> · Static stress study: forces and moments at the motor mounts, a point mass in the middle.</figcaption>
           </figure>
         </div>
         </div>
@@ -169,22 +147,22 @@
     <section class="doc-section">
       <h2>Preparing to print</h2>
       <div class="doc-body">
-        <p>I exported the chosen design and set it up in Bambu Studio for a Bambu Lab A1 printer (Fig. 10). The frame is 230 × 230 × 40.27 mm. The slicer profile uses PLA, while the generative study was run for ABS.</p>
+        <p>I exported the chosen design and sliced it in Bambu Studio for a Bambu Lab A1 printer, in PETG (Fig. 9). The frame is 230 × 230 × 40.27 mm. The generative study was run for ABS.</p>
         <table class="title-block">
           <tbody>
           <tr><th scope="row">Printer</th><td>Bambu Lab A1, 0.4 mm nozzle</td></tr>
-          <tr><th scope="row">Filament</th><td>PLA Basic</td></tr>
+          <tr><th scope="row">Filament</th><td>Generic PETG</td></tr>
           <tr><th scope="row">Layer height</th><td>0.20 mm</td></tr>
-          <tr><th scope="row">Walls</th><td>2</td></tr>
-          <tr><th scope="row">Top and bottom</th><td>5 top layers, 3 bottom layers</td></tr>
-          <tr><th scope="row">Infill</th><td>40%, grid</td></tr>
+          <tr><th scope="row">Infill</th><td>25%, gyroid</td></tr>
+          <tr><th scope="row">Filament used</th><td>131.92 g for the frame, 30.57 g for supports, 162.49 g in total (53.19 m)</td></tr>
+          <tr><th scope="row">Print time</th><td>9 h 21 min printing, 9 h 33 min in total</td></tr>
           </tbody>
         </table>
         <div class="gallery">
         <div class="gallery-row">
-          <figure style="--r: 1.681">
-            <img src="../images/drone-frame/drone-frame-slicer.webp" width="1210" height="720" loading="lazy" alt="The blue drone frame on the build plate in Bambu Studio.">
-            <figcaption><b>Fig. 10</b> · The chosen frame on the build plate in Bambu Studio.</figcaption>
+          <figure style="--r: 1.331">
+            <a href="../images/drone-frame/drone-frame-slicer-petg.jpg"><img src="../images/drone-frame/drone-frame-slicer-petg.jpg" width="925" height="695" loading="lazy" alt="The sliced drone frame on the build plate in Bambu Studio, with the slicing result: 131.92 g for the model, 30.57 g of support, 9 h 33 min in total."></a>
+            <figcaption><b>Fig. 9</b> · The frame sliced in PETG, with Bambu Studio's filament and time estimates.</figcaption>
           </figure>
         </div>
         </div>
@@ -222,6 +200,6 @@
   <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../js/vendor/lenis.min.js" defer></script>
   <script src="../js/site.js?v=11" defer></script>
-  <script src="../js/model-viewer.js?v=4" defer></script>
+  <script src="../js/model-viewer.js?v=5" defer></script>
 </body>
 </html>

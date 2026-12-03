@@ -29,17 +29,23 @@ This file is public once pushed, so add only what you are happy to publish.
 - Gravity, Force2 and Force4–Force14 (12 forces), Moments 1–4, Point Mass1, Fixed1 constraint, mesh by model-based average element size
 - Results: unknown
 
-## Slicing (Bambu Studio)
+## Slicing (Bambu Studio) - true data, PETG (DroneModel7 PETG.gcode, 3 December 2026)
+- Bambu Lab A1, 0.4 mm nozzle, standard flow, Generic PETG, 0.20mm Standard @BBL A1 (modified)
+- Sparse infill 25%, gyroid; bottom paint penetration layers 3; internal solid infill rectilinear
+- Filament: model 43.19 m / 131.92 g, support 10.01 m / 30.57 g, total 53.19 m / 162.49 g; cost 0.00
+- Time: prepare and timelapse 6m20s + 5m30s, model printing 9h21m, total 9h33m
+
+## Earlier slicing (PLA, superseded)
 - Bambu Lab A1, 0.4 mm nozzle, standard flow, textured plate, PLA Basic, 0.20 mm Standard profile
 - 2 wall loops, top 5 layers / 1 mm, bottom 3 layers, monotonic top and bottom, rectilinear internal solid infill, 40% grid sparse infill
 - Size 230 × 230 × 40.2736 mm, volume 169,233 mm³, 2,112,676 triangles
 
 ## Images
 - drone-frame-outcome.webp: chosen Outcome 7, design preview
-- drone-frame-setup.webp: generative design setup
+- (setup screenshot removed from the page at my request)
 - drone-frame-stress.webp: stress view of Outcome 7
 - drone-frame-load-case.webp: Frame 3 static stress load case
-- drone-frame-slicer.webp: frame in Bambu Studio
+- drone-frame-slicer-petg.jpg: PETG slicing result in Bambu Studio
 
 ## Still to add
 - Start date, print, testing, results of the static stress study, what I would change
