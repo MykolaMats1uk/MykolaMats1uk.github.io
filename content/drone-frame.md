@@ -36,7 +36,7 @@ This file is public once pushed, so add only what you are happy to publish.
 
 ## Images
 - drone-frame-outcome.webp: chosen Outcome 7, design preview
-- drone-frame-setup.webp: generative design setup
+- (setup screenshot removed from the page at my request)
 - drone-frame-stress.webp: stress view of Outcome 7
 - drone-frame-load-case.webp: Frame 3 static stress load case
 - drone-frame-slicer.webp: frame in Bambu Studio
