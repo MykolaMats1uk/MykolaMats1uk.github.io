@@ -36,7 +36,7 @@ This file is public once pushed, so add only what you are happy to publish.
 - Software: none mentioned
 
 ## Specs (value, unit, measured or designed)
-- Wingspan: 2 m
+- Wingspan: 1.96 m (exact, from my CV); the project is called the 2 m glider
 - Airfoil: hand made, small camber
 - Mass: 1.2 kg, measured with electronics fitted
 - Wing area: later (root and tip chord to come)
