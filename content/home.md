@@ -7,7 +7,7 @@ This file is public once pushed, so add only what you are happy to publish.
 Source: my LinkedIn About section and headline (26 November 2026).
 
 - I design, build and test things by hand. I'm a second-year Mechanical Engineering student at Trinity College Dublin, building RC aircraft and wearables.
-- Currently working on a 3 m RC FPV glider: full design of the aircraft, simulation, testing and manufacturing. I designed and optimised the airfoils of the wing surfaces and analysed their efficiency in different wind conditions. Manufacturing includes additive manufacturing and composite production.
+- Currently working on a 3 m RC FPV glider: full design of the aircraft, simulation, testing and manufacturing. I designed the wing with a set of existing airfoils that I chose and put together myself (I did not design the airfoils), and analysed their efficiency in different wind conditions. Manufacturing includes additive manufacturing and composite production.
 - Applying topology optimisation to lightweight structures: a chassis model and an FPV drone body. I modelled the external and internal forces. The aim is to cut weight while keeping stiffness and strength.
 - Also worked on a wearable wind-drag prototype, with a physics model for drag force and a testable hypothesis.
 - Interested in lightweight structures, wearable technology and assistive tech, and in how designs are turned into real parts.
