@@ -41,6 +41,7 @@ Other projects come later.
 ├── js/vendor/{gsap,ScrollTrigger,lenis}.min.js
 ├── js/model-viewer.js    (3D viewer, drone frame page only)
 ├── models/drone-frame.mesh
+├── cv/Mykola-Matsiuk-CV.pdf  (my one-page CV; download buttons on the home hero, About page and every footer)
 ├── images/{profile,sentinel,glider-2m,glider-3m,drone-frame,backgrounds}/
 ├── content/{site,home,about,sentinel,glider-2m,glider-3m,drone-frame}.md
 ├── .nojekyll

@@ -14,7 +14,7 @@ This file is public once pushed, so add only what you are happy to publish.
 - Title: Sentinel robot
 - Status: Finished (V1 prototype)
 - Dates: November 2026, built in 2 days
-- Team: Trinity Robotics team project
+- Team: Trinity Robotics team project (https://trinityrobotics.dev/)
 - My role: all CAD and manufacturing (design, 3D printing, post-processing) for both robots
 - Others involved: other team members did the electronics and software
 - Names: Sentinel is the big robot (Raspberry Pi 4 dashboard, 7-inch screen, 22 cm). Scout is the small robot (ESP32-S3, sensors, round face screen, 15 cm). Confirmed by me on 27 Nov 2026.
@@ -48,7 +48,7 @@ This file is public once pushed, so add only what you are happy to publish.
 - Sentinel (big robot): 22 cm tall
 - Scout (small robot): 15 cm tall
 - Screens: 7-inch HDMI LCD (C); 1.28-inch round touch LCD
-- Air-quality sensor model: later
+- Air-quality sensor: "TVOC Sensor" (datasheet TVOC_Sensor_Datasheet_EN.pdf, V1, 2025-03-20): metal-oxide TVOC gas sensor on a 3D nano-honeycomb (NBHive) substrate; heater 3.3 V, 160 mW; detection 0.1-100 ppm, lower limit 10 ppb; response under 20 s. The datasheet gives no other model number.
 
 ## Testing and results
 - V1 prototype; works and tracks all the data correctly.

@@ -29,7 +29,7 @@ This file is public once pushed, so add only what you are happy to publish.
 
 ## CV (optional)
 Remove your home address and phone number first if you want those private.
-- PDF file name: I will add later
+- PDF file name: cv/Mykola-Matsiuk-CV.pdf (added 4 December 2026; I chose to keep my phone number in it)
 
 ## Certifications
 - Category B driving licence

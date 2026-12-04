@@ -36,24 +36,25 @@ This file is public once pushed, so add only what you are happy to publish.
 - Software: none mentioned
 
 ## Specs (value, unit, measured or designed)
-- Wingspan: 2 m
+- Wingspan: 1.96 m (exact, from my CV); the project is called the 2 m glider
 - Airfoil: hand made, small camber
 - Mass: 1.2 kg, measured with electronics fitted
 - Wing area: later (root and tip chord to come)
 - Wing loading: later (calculate from mass and wing area)
+- Electronics (4 Dec 2026): A2208 1400KV brushless motor with 30A ESC (XXD set), 2200 mAh 3S battery, 9 g servos. Propeller and receiver: later
 - Controls: ailerons, T-tail and motor (details later: which surfaces move, motor, propeller, battery, servos, receiver)
-- Other:
+- Other: motorglider (electric motor); FlySky FS-i6 transmitter (from my CV)
 
 ## Flight results
-- later
+- From my CV: flies from sites along the Cooley Peninsula and Dundalk Bay; complies with IAA/EASA drone regulations (A1/A3 category limits). So far: short test flights
 
 ## Problems and how I fixed them
 - Centre of gravity: tail-heavy. Made a CG balancer (later 3D printed), lightened the tail a lot, added about 50 g of aluminium weights in the nose.
-- Electronics: poor quality components. (Details of what failed / how dealt with: later)
+- Electronics: poor quality components. From my CV: servo jitter, diagnosed and fixed by reallocating servos by torque requirement.
 - Servo cables in the wing were hard to route. Made a channel (shaft) for the cable, so the servo can be taken out and put back easily; it is not glued in.
 
 ## What I would change
-- later
+- Use new tech and automation like software; keep trying new things and do not stay on old stuff
 
 ## Photos, CAD renders and drawings (file name: what it shows)
 - glider-2m-finished.jpg: the finished glider on a chair (cover)

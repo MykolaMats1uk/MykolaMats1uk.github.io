@@ -6,7 +6,10 @@ This file is public once pushed, so add only what you are happy to publish.
 ## Overview
 - Title: Drone frame
 - Status: In progress
-- Start date: unknown
+- Start date: start of October 2026; designed in one month
+- My role: personal project, I did everything on my own
+- Propellers: 5-inch, multi-purpose frame
+- Future use: free to be used in other future projects, for example a pet drone that can follow a person. Benefit: easily customisable, can be fitted with any electronics
 - Method: generative design (topology optimisation) in Autodesk Fusion (Education licence), file "GenDes drone"
 - Claim: topology optimisation can reduce mass by up to 50% while keeping strength.
 
@@ -41,10 +44,10 @@ This file is public once pushed, so add only what you are happy to publish.
 - Size 230 × 230 × 40.2736 mm, volume 169,233 mm³, 2,112,676 triangles
 
 ## Images
-- drone-frame-outcome.webp: chosen Outcome 7, design preview
+- drone-frame-final.jpg: final frame design in Fusion (cover and Projects thumbnail)
 - (setup screenshot removed from the page at my request)
 - drone-frame-stress.webp: stress view of Outcome 7
-- drone-frame-load-case.webp: Frame 3 static stress load case
+- (load-case screenshot removed from the page at my request)
 - drone-frame-slicer-petg.jpg: PETG slicing result in Bambu Studio
 
 ## Still to add
