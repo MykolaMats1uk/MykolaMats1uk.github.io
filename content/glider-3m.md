@@ -28,7 +28,7 @@ This file is public once pushed, so add only what you are happy to publish.
 ## Design decisions (what, and why)
 - SD7032 is thick: good for the internal structure at the root. The other airfoils are best at their location because of the local Reynolds number.
 - (from LinkedIn) Full design of the aircraft, simulation, testing and manufacturing
-- (from LinkedIn) Designed and optimised the airfoils of the wing surfaces and analysed their efficiency in different wind conditions
+- I did NOT design the airfoils: I designed the wing with a set of existing (pre-designed) airfoils that I chose and put together myself, and analysed their efficiency in different wind conditions (corrected 4 Dec 2026; my LinkedIn wording said I designed the airfoils)
 - (from LinkedIn) Manufacturing includes additive manufacturing and composite production
 
 ## Build (mark planned items as planned)
