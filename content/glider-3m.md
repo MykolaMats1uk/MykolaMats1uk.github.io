@@ -17,7 +17,7 @@ This file is public once pushed, so add only what you are happy to publish.
 - Others involved and what they did: none
 
 ## Current status
-- Date of this update:
+- Date of this update: December 2026 (working on the moving surfaces of the wing; everything still in progress)
 - Current stage: Creating control surfaces on the wing( hinges for them)
 - Done so far: full wing with 4 airlfoils
 - Next steps: fusalage
@@ -26,6 +26,7 @@ This file is public once pushed, so add only what you are happy to publish.
 - long distance area investigation using fpv camera
 
 ## Design decisions (what, and why)
+- SD7032 is thick: good for the internal structure at the root. The other airfoils are best at their location because of the local Reynolds number.
 - (from LinkedIn) Full design of the aircraft, simulation, testing and manufacturing
 - (from LinkedIn) Designed and optimised the airfoils of the wing surfaces and analysed their efficiency in different wind conditions
 - (from LinkedIn) Manufacturing includes additive manufacturing and composite production
@@ -36,12 +37,12 @@ This file is public once pushed, so add only what you are happy to publish.
 - Tools and software: python, solid works, fusion 360, fxlr5
 
 ## Specs (value, unit, target or actual)
-- Wingspan: 3 m
+- Wingspan: 3.2 m actual length (3.00 m in the XFLR5 model)
 - Airfoils: SD7032, MH32, AG40d -02f, AG43d -02f (positions in the wing-sections list below)
-- Mass:
+- Mass: 1.8 kg target (analyses used 2.0 kg)
 - Wing area:
 - Wing loading:
-- Controls:
+- Controls: ailerons, flaps, elevator, rudder. Electronics not decided yet
 - Other:
 
 ## Tests so far
@@ -57,10 +58,11 @@ From my XFLR5 screenshots (15–16 October 2026). All simulation, nothing flown 
 - VLM2 whole plane, 11 m/s, 2.0 kg, CoG x 0.1 m: Cm falls with alpha (stable in pitch); best CL/CD about 26 near 3°; min sink about 0.35 m/s.
 
 ## Problems and how I fixed them
+- CAD is very time consuming: every moving surface and the internal structure must be very precise.
 - First LLT run used plane inertia with 0 kg mass, so Vz results were unusable; re-ran with 2.0 kg.
 
 ## What I would change
--
+- Doing differently from the 2 m build: using a range of software, literature and data (I did not use as much for the 2 m build).
 
 ## Photos, CAD renders and drawings (file name: what it shows)
 - glider-3m-xflr5-model.webp: XFLR5 3D model of the whole aircraft
