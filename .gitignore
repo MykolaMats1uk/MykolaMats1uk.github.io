@@ -7,3 +7,6 @@ content/sentinel-explode/**/*.png
 
 # Design checker cache
 .impeccable/hook.cache.json
+
+# Private job application drafts (never published)
+private/
