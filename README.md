@@ -55,4 +55,4 @@ Then open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 ## Contact
 
 - Email: [matsiukm@tcd.ie](mailto:matsiukm@tcd.ie)
-- LinkedIn: [Mykola Matsiuk](https://www.linkedin.com/in/mykola-matsiuk-b7b0a23a3)
+- LinkedIn: [Mykola Matsiuk](https://www.linkedin.com/in/mykolamatsiuk)
